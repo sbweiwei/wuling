@@ -113,10 +113,10 @@
       "gear_status": {
         "name": "档位",
         "state": {
-            "P": "泊车",
-            "D": "前进",
-            "N": "空档",
-            "R": "倒车"
+          "P": "泊车",
+          "D": "前进",
+          "N": "空档",
+          "R": "倒车"
         }
       },
       "tire_temp": {
@@ -142,6 +142,63 @@
       },
       "charging_current": {
         "name": "当前充电电流"
+      },
+      "obs_window1_degree": {
+        "name": "观察-车窗1开度"
+      },
+      "obs_window2_degree": {
+        "name": "观察-车窗2开度"
+      },
+      "obs_window3_degree": {
+        "name": "观察-车窗3开度"
+      },
+      "obs_window4_degree": {
+        "name": "观察-车窗4开度"
+      },
+      "obs_current": {
+        "name": "观察-电流"
+      },
+      "obs_charge_power": {
+        "name": "观察-充电功率"
+      },
+      "obs_left_battery_power": {
+        "name": "观察-剩余电量"
+      },
+      "obs_interior_temperature": {
+        "name": "观察-车内温度"
+      },
+      "obs_tm_act_temp": {
+        "name": "观察-空调温度"
+      },
+      "obs_acc_pos": {
+        "name": "观察-油门踏板"
+      },
+      "obs_brak_pedal_pos": {
+        "name": "观察-刹车踏板"
+      },
+      "obs_yester_mileage": {
+        "name": "观察-昨日里程"
+      },
+      "obs_intelligent_switch": {
+        "name": "观察-智能开关"
+      },
+      "obs_vec_chrg_sts_ind_on": {
+        "name": "观察-充电指示"
+      },
+      "obs_recharge_status": {
+        "name": "观察-充电状态"
+      },
+      "obs_battery_indicate": {
+        "name": "观察-电量指示"
+      },
+      "obs_status": {
+        "name": "观察-车辆状态"
+      },
+      "obs_status_name": {
+        "name": "观察-状态名称"
+      },
+      "obs_status_toast": {
+        "name": "观察-状态提示"
       }
     },
     "binary_sensor": {
@@ -174,7 +231,7 @@
       },
       "positionLight": {
         "name": "示廓灯"
-      },  
+      },
       "charging": {
         "name": "充电状态"
       },
@@ -198,6 +255,36 @@
       },
       "power_steering": {
         "name": "转向助力"
+      },
+      "obs_window_status": {
+        "name": "观察-车窗总状态"
+      },
+      "obs_window1_status": {
+        "name": "观察-车窗1开关"
+      },
+      "obs_window2_status": {
+        "name": "观察-车窗2开关"
+      },
+      "obs_window3_status": {
+        "name": "观察-车窗3开关"
+      },
+      "obs_window4_status": {
+        "name": "观察-车窗4开关"
+      },
+      "obs_tail_door_lock": {
+        "name": "观察-尾门闭锁"
+      },
+      "obs_left_sliding_door": {
+        "name": "观察-左滑门"
+      },
+      "obs_right_sliding_door": {
+        "name": "观察-右滑门"
+      },
+      "obs_wire_connect": {
+        "name": "观察-有线连接"
+      },
+      "obs_sentinel_mode": {
+        "name": "观察-哨兵模式"
       }
     },
     "lock": {

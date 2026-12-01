@@ -461,6 +461,136 @@ class StateCoordinator(DataUpdateCoordinator):
                 'state_class': SensorStateClass.MEASUREMENT,  
                 'device_class': None,      
             }),
+
+            # ===== 观察实体：诊断分类 + obs_ 前缀，仅用于数据观察，不影响现有实体 =====
+            BinarySensorConv('obs_window_status', prop='carStatus.windowStatus').with_option({
+                'icon': 'mdi:dock-window',
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            BinarySensorConv('obs_window1_status', prop='carStatus.window1Status').with_option({
+                'icon': 'mdi:dock-window',
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            BinarySensorConv('obs_window2_status', prop='carStatus.window2Status').with_option({
+                'icon': 'mdi:dock-window',
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            BinarySensorConv('obs_window3_status', prop='carStatus.window3Status').with_option({
+                'icon': 'mdi:dock-window',
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            BinarySensorConv('obs_window4_status', prop='carStatus.window4Status').with_option({
+                'icon': 'mdi:dock-window',
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            BinarySensorConv('obs_tail_door_lock', prop='carStatus.tailDoorLockStatus').with_option({
+                'icon': 'mdi:car-door-lock',
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            BinarySensorConv('obs_left_sliding_door', prop='carStatus.leftSlidingDoorStatus').with_option({
+                'icon': 'mdi:car-door',
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            BinarySensorConv('obs_right_sliding_door', prop='carStatus.rightSlidingDoorStatus').with_option({
+                'icon': 'mdi:car-door',
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            BinarySensorConv('obs_wire_connect', prop='carStatus.wireConnect').with_option({
+                'icon': 'mdi:cable',
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            BinarySensorConv('obs_sentinel_mode', prop='carStatus.sentinelModeStatus').with_option({
+                'icon': 'mdi:shield-eye',
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            NumberSensorConv('obs_window1_degree', prop='carStatus.window1OpenDegree').with_option({
+                'icon': 'mdi:window-closed-variant',
+                'unit_of_measurement': PERCENTAGE,
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            NumberSensorConv('obs_window2_degree', prop='carStatus.window2OpenDegree').with_option({
+                'icon': 'mdi:window-closed-variant',
+                'unit_of_measurement': PERCENTAGE,
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            NumberSensorConv('obs_window3_degree', prop='carStatus.window3OpenDegree').with_option({
+                'icon': 'mdi:window-closed-variant',
+                'unit_of_measurement': PERCENTAGE,
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            NumberSensorConv('obs_window4_degree', prop='carStatus.window4OpenDegree').with_option({
+                'icon': 'mdi:window-closed-variant',
+                'unit_of_measurement': PERCENTAGE,
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            NumberSensorConv('obs_current', prop='carStatus.current').with_option({
+                'icon': 'mdi:current-ac',
+                'unit_of_measurement': UnitOfElectricCurrent.AMPERE,
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            NumberSensorConv('obs_charge_power', prop='carStatus.chargePower').with_option({
+                'icon': 'mdi:flash',
+                'unit_of_measurement': UnitOfPower.KILO_WATT,
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            NumberSensorConv('obs_left_battery_power', prop='carStatus.leftBatteryPower').with_option({
+                'icon': 'mdi:battery',
+                'unit_of_measurement': 'kWh',
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            NumberSensorConv('obs_interior_temperature', prop='carStatus.interiorTemperature').with_option({
+                'icon': 'mdi:thermometer',
+                'unit_of_measurement': UnitOfTemperature.CELSIUS,
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            NumberSensorConv('obs_tm_act_temp', prop='carStatus.tmActTemp').with_option({
+                'icon': 'mdi:thermometer',
+                'unit_of_measurement': UnitOfTemperature.CELSIUS,
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            NumberSensorConv('obs_acc_pos', prop='carStatus.accActPos').with_option({
+                'icon': 'mdi:gauge',
+                'unit_of_measurement': PERCENTAGE,
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            NumberSensorConv('obs_brak_pedal_pos', prop='carStatus.brakPedalPos').with_option({
+                'icon': 'mdi:gauge-low',
+                'unit_of_measurement': PERCENTAGE,
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            NumberSensorConv('obs_yester_mileage', prop='carStatus.yesterMileage').with_option({
+                'icon': 'mdi:counter',
+                'unit_of_measurement': UnitOfLength.KILOMETERS,
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            NumberSensorConv('obs_intelligent_switch', prop='carStatus.intelligentCarSwitch').with_option({
+                'icon': 'mdi:power',
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            NumberSensorConv('obs_vec_chrg_sts_ind_on', prop='carStatus.vecChrgStsIndOn').with_option({
+                'icon': 'mdi:ev-plug-type2',
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            SensorConv('obs_recharge_status', prop='carStatus.rechargeStatus').with_option({
+                'icon': 'mdi:ev-station',
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            SensorConv('obs_battery_indicate', prop='carStatus.batteryIndicate').with_option({
+                'icon': 'mdi:battery',
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            SensorConv('obs_status', prop='carStatus.status').with_option({
+                'icon': 'mdi:car',
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            SensorConv('obs_status_name', prop='carStatus.statusName').with_option({
+                'icon': 'mdi:car',
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            SensorConv('obs_status_toast', prop='carStatus.statusToast').with_option({
+                'icon': 'mdi:message-alert',
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
         ]
 
     @property
