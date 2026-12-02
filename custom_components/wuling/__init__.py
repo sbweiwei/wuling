@@ -670,13 +670,6 @@ class StateCoordinator(DataUpdateCoordinator):
         self.data.update(data)
         self.extra = result
 
-        # 健康状态 + 充电告警随主轮询刷新（4 秒），互不依赖，并发拉取
-        await asyncio.gather(
-            self.async_update_health(),
-            self.async_update_charging_warning(),
-            return_exceptions=True,
-        )
-
         await self.async_update_slow_data()
 
         # 数据已更新：递增版本号让解码缓存失效，然后统一推送一次。
@@ -686,11 +679,12 @@ class StateCoordinator(DataUpdateCoordinator):
         return self.data
 
     async def async_update_slow_data(self):
-        """检车 + 胎压：距上次拉取满 SLOW_UPDATE_INTERVAL 秒才再拉一次。
+        """慢数据：检车 + 胎压 + 昨日行程 + 车辆健康 + 充电告警。
 
+        距上次拉取满 SLOW_UPDATE_INTERVAL 秒才再拉一次。
         原来是 `now().minute % 10 == 0` 触发，同一分钟内若被服务调用或手动刷新
-        再次进入就会重复请求这两个接口；改成单调时钟门控同时修掉了这个重复。
-        两个接口互不依赖，并发拉取把等待从 2×RTT 压到 1×RTT。
+        再次进入就会重复请求；改成单调时钟门控同时修掉了这个重复。
+        各接口互不依赖，并发拉取把等待从 N×RTT 压到 1×RTT。
         """
         if 'checkStatus' in self.data:
             if time.monotonic() - self._slow_updated_at < SLOW_UPDATE_INTERVAL:
@@ -700,6 +694,8 @@ class StateCoordinator(DataUpdateCoordinator):
             self.async_update_check(),
             self.async_update_tire(),
             self.async_update_yesterday(),
+            self.async_update_health(),
+            self.async_update_charging_warning(),
             return_exceptions=True,
         )
 
@@ -749,14 +745,14 @@ class StateCoordinator(DataUpdateCoordinator):
         return data
 
     async def async_update_health(self):
-        """车辆健康状态：随主轮询刷新。"""
+        """车辆健康状态：随慢数据通道刷新。"""
         result = await self.async_request('car/info/health', json={})
         data = result.pop('data', None) or {}
         self.data['carHealth'] = data
         return data
 
     async def async_update_charging_warning(self):
-        """充电告警状态：随主轮询刷新，vin 走查询参数。"""
+        """充电告警状态：随慢数据通道刷新，vin 走查询参数。"""
         result = await self.async_request(
             'car/warning/charging/query', params={'vin': self.vin},
         )
