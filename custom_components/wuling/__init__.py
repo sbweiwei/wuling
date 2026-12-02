@@ -120,7 +120,7 @@ class MinValidVoltageSensorConv(NumberSensorConv):
             return
         try:
             num_val = float(value)
-            if num_val >= 0:
+            if num_val >= 100:
                 final_value = num_val / self.ratio if hasattr(self, 'ratio') and self.ratio else num_val
                 payload[self.attr] = final_value
         except (ValueError, TypeError):
@@ -523,10 +523,11 @@ class StateCoordinator(DataUpdateCoordinator):
                 'unit_of_measurement': PERCENTAGE,
                 'entity_category': EntityCategory.DIAGNOSTIC,
             }),
-            NumberSensorConv('obs_current', prop='carStatus.current').with_option({
+            NumberSensorConv('current', prop='carStatus.current').with_option({
                 'icon': 'mdi:current-ac',
+                'state_class': SensorStateClass.MEASUREMENT,
+                'device_class': SensorDeviceClass.CURRENT,
                 'unit_of_measurement': UnitOfElectricCurrent.AMPERE,
-                'entity_category': EntityCategory.DIAGNOSTIC,
             }),
             NumberSensorConv('obs_charge_power', prop='carStatus.chargePower').with_option({
                 'icon': 'mdi:flash',
@@ -543,20 +544,19 @@ class StateCoordinator(DataUpdateCoordinator):
                 'unit_of_measurement': UnitOfTemperature.CELSIUS,
                 'entity_category': EntityCategory.DIAGNOSTIC,
             }),
-            NumberSensorConv('obs_tm_act_temp', prop='carStatus.tmActTemp').with_option({
+            NumberSensorConv('motor_temperature', prop='carStatus.tmActTemp').with_option({
                 'icon': 'mdi:thermometer',
+                'state_class': SensorStateClass.MEASUREMENT,
+                'device_class': SensorDeviceClass.TEMPERATURE,
                 'unit_of_measurement': UnitOfTemperature.CELSIUS,
-                'entity_category': EntityCategory.DIAGNOSTIC,
             }),
-            NumberSensorConv('obs_acc_pos', prop='carStatus.accActPos').with_option({
+            NumberSensorConv('accelerator_pedal_pos', prop='carStatus.accActPos').with_option({
                 'icon': 'mdi:gauge',
+                'state_class': SensorStateClass.MEASUREMENT,
                 'unit_of_measurement': PERCENTAGE,
-                'entity_category': EntityCategory.DIAGNOSTIC,
             }),
-            NumberSensorConv('obs_brak_pedal_pos', prop='carStatus.brakPedalPos').with_option({
-                'icon': 'mdi:gauge-low',
-                'unit_of_measurement': PERCENTAGE,
-                'entity_category': EntityCategory.DIAGNOSTIC,
+            BinarySensorConv('brake_pedal', prop='carStatus.brakPedalPos').with_option({
+                'icon': 'mdi:car-brake-alert',
             }),
             NumberSensorConv('obs_yester_mileage', prop='carStatus.yesterMileage').with_option({
                 'icon': 'mdi:counter',

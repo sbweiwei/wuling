@@ -155,8 +155,8 @@
       "obs_window4_degree": {
         "name": "观察-车窗4开度"
       },
-      "obs_current": {
-        "name": "观察-电流"
+      "current": {
+        "name": "电流"
       },
       "obs_charge_power": {
         "name": "观察-充电功率"
@@ -167,14 +167,11 @@
       "obs_interior_temperature": {
         "name": "观察-车内温度"
       },
-      "obs_tm_act_temp": {
-        "name": "观察-空调温度"
+      "motor_temperature": {
+        "name": "电机温度"
       },
-      "obs_acc_pos": {
-        "name": "观察-油门踏板"
-      },
-      "obs_brak_pedal_pos": {
-        "name": "观察-刹车踏板"
+      "accelerator_pedal_pos": {
+        "name": "油门踏板开合度"
       },
       "obs_yester_mileage": {
         "name": "观察-昨日里程"
@@ -208,6 +205,9 @@
       }
     },
     "binary_sensor": {
+      "brake_pedal": {
+        "name": "刹车踏板"
+      },
       "door_status": {
         "name": "车门状态"
       },
