@@ -184,16 +184,15 @@ class StateCoordinator(DataUpdateCoordinator):
                 'unit_of_measurement': UnitOfLength.KILOMETERS,
             }),
             NumberSensorConv('left_mileage_oil', prop='carStatus.oilLeftMileage').with_option({
-                'icon': 'mdi:water',
+                'icon': 'mdi:fuel',
                 'state_class': SensorStateClass.MEASUREMENT,
                 'device_class': SensorDeviceClass.DISTANCE,
                 'unit_of_measurement': UnitOfLength.KILOMETERS,
             }),
             NumberSensorConv('avgFuel', prop='carStatus.avgFuel').with_option({
-                'icon': 'mdi:water',
+                'icon': 'mdi:fuel',
                 'state_class': SensorStateClass.MEASUREMENT,
-                'device_class': SensorDeviceClass.DISTANCE,
-                'unit_of_measurement': UnitOfLength.KILOMETERS,
+                'unit_of_measurement': 'L/100km',
             }),
             NonZeroNumberSensorConv('total_hev_mileage', prop='carStatus.hybridMileage').with_option({
                 'icon': 'mdi:car-electric',
@@ -267,7 +266,7 @@ class StateCoordinator(DataUpdateCoordinator):
                 'unit_of_measurement': PERCENTAGE,
             }),
             SensorConv('battery_status', prop='carStatus.batteryStatus').with_option({
-                'icon': 'mdi:battery-unknown',
+                'icon': 'mdi:battery',
             }),
             NumberSensorConv('small_battery_voltage', prop='carStatus.lowBatVol', precision=2).with_option({
                 'state_class': SensorStateClass.MEASUREMENT,
@@ -283,6 +282,11 @@ class StateCoordinator(DataUpdateCoordinator):
             BinarySensorConv('door2_locked', prop='carStatus.door2LockStatus', parent='door_lock'),
             BinarySensorConv('door3_locked', prop='carStatus.door3LockStatus', parent='door_lock'),
             BinarySensorConv('door4_locked', prop='carStatus.door4LockStatus', parent='door_lock'),
+            BinarySensorConv('door_lock_status', prop='carStatus.doorLockStatus').with_option({
+                'icon': 'mdi:car-door-lock',
+                'device_class': BinarySensorDeviceClass.LOCK,
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
 
             BinarySensorConv('door_status', prop='carStatus.doorOpenStatus').with_option({
                 'icon': 'mdi:car-door',
@@ -307,27 +311,27 @@ class StateCoordinator(DataUpdateCoordinator):
             BinarySensorConv('window4_status', prop='carStatus.window4OpenStatus', parent='window_status'),
 
             BinarySensorConv('leftTurnLight', prop='carStatus.leftTurnLight').with_option({
-                'icon': 'mdi:car-parking-lights',  
+                'icon': 'mdi:arrow-left-bold',  
                 'device_class': BinarySensorDeviceClass.LIGHT,  
             }),
             BinarySensorConv('rightTurnLight', prop='carStatus.rightTurnLight').with_option({
-                'icon': 'mdi:car-parking-lights',
+                'icon': 'mdi:arrow-right-bold',
                 'device_class': BinarySensorDeviceClass.LIGHT,
             }),
             BinarySensorConv('rearFogLight', prop='carStatus.rearFogLight').with_option({
-                'icon': 'mdi:car-parking-lights',
+                'icon': 'mdi:car-light-fog',
                 'device_class': BinarySensorDeviceClass.LIGHT,
             }),
             BinarySensorConv('frontFogLight', prop='carStatus.frontFogLight').with_option({
-                'icon': 'mdi:car-parking-lights',
+                'icon': 'mdi:car-light-fog',
                 'device_class': BinarySensorDeviceClass.LIGHT,
             }),
             BinarySensorConv('dipHeadLight', prop='carStatus.dipHeadLight').with_option({
-                'icon': 'mdi:car-parking-lights',  
+                'icon': 'mdi:car-light-high',  
                 'device_class': BinarySensorDeviceClass.LIGHT,
             }),
             BinarySensorConv('lowBeamLight', prop='carStatus.lowBeamLight').with_option({
-                'icon': 'mdi:car-parking-lights',
+                'icon': 'mdi:car-light-dimmed',
                 'device_class': BinarySensorDeviceClass.LIGHT,
             }),
             BinarySensorConv('positionLight', prop='carStatus.positionLight').with_option({
@@ -433,25 +437,25 @@ class StateCoordinator(DataUpdateCoordinator):
                 'unit_of_measurement': UnitOfTemperature.CELSIUS,
             }),
             NumberSensorConv('tire_pressure_lf', prop='tirePressure.lfTirPrsVal', ratio=100).with_option({
-                'icon': 'mdi:car-tire-alert',
+                'icon': 'mdi:tire',
                 'device_class': SensorDeviceClass.PRESSURE,
                 'entity_category': EntityCategory.DIAGNOSTIC,
                 'unit_of_measurement': UnitOfPressure.KPA,
             }),
             NumberSensorConv('tire_pressure_rf', prop='tirePressure.rfTirPrVal', ratio=100).with_option({
-                'icon': 'mdi:car-tire-alert',
+                'icon': 'mdi:tire',
                 'device_class': SensorDeviceClass.PRESSURE,
                 'entity_category': EntityCategory.DIAGNOSTIC,
                 'unit_of_measurement': UnitOfPressure.KPA,
             }),
             NumberSensorConv('tire_pressure_lr', prop='tirePressure.lrTirPrVal', ratio=100).with_option({
-                'icon': 'mdi:car-tire-alert',
+                'icon': 'mdi:tire',
                 'device_class': SensorDeviceClass.PRESSURE,
                 'entity_category': EntityCategory.DIAGNOSTIC,
                 'unit_of_measurement': UnitOfPressure.KPA,
             }),
             NumberSensorConv('tire_pressure_rr', prop='tirePressure.rrTirPrVal', ratio=100).with_option({
-                'icon': 'mdi:car-tire-alert',
+                'icon': 'mdi:tire',
                 'device_class': SensorDeviceClass.PRESSURE,
                 'entity_category': EntityCategory.DIAGNOSTIC,
                 'unit_of_measurement': UnitOfPressure.KPA,
@@ -496,11 +500,11 @@ class StateCoordinator(DataUpdateCoordinator):
                 'entity_category': EntityCategory.DIAGNOSTIC,
             }),
             BinarySensorConv('obs_wire_connect', prop='carStatus.wireConnect').with_option({
-                'icon': 'mdi:cable',
+                'icon': 'mdi:cable-data',
                 'entity_category': EntityCategory.DIAGNOSTIC,
             }),
             BinarySensorConv('obs_sentinel_mode', prop='carStatus.sentinelModeStatus').with_option({
-                'icon': 'mdi:shield-eye',
+                'icon': 'mdi:shield-account',
                 'entity_category': EntityCategory.DIAGNOSTIC,
             }),
             NumberSensorConv('obs_window1_degree', prop='carStatus.window1OpenDegree').with_option({
@@ -593,11 +597,10 @@ class StateCoordinator(DataUpdateCoordinator):
             }),
 
             # ===== 抓包新增 API 的观察实体 =====
-            NumberSensorConv('obs_yesterday_trip', prop='yesterdayInfo.trip').with_option({
-                'icon': 'mdi:counter',
+            NumberSensorConv('yesterday_trip', prop='yesterdayInfo.trip').with_option({
+                'icon': 'mdi:map-marker-distance',
                 'state_class': SensorStateClass.MEASUREMENT,
                 'device_class': SensorDeviceClass.DISTANCE,
-                'entity_category': EntityCategory.DIAGNOSTIC,
                 'unit_of_measurement': UnitOfLength.KILOMETERS,
             }),
             BinarySensorConv('obs_ban_recharge', prop='carHealth.banRecharge').with_option({
@@ -605,7 +608,7 @@ class StateCoordinator(DataUpdateCoordinator):
                 'entity_category': EntityCategory.DIAGNOSTIC,
             }),
             SensorConv('obs_charging_alert', prop='chargingWarning.chargingStatus').with_option({
-                'icon': 'mdi:ev-station',
+                'icon': 'mdi:alert',
                 'entity_category': EntityCategory.DIAGNOSTIC,
             }),
         ]

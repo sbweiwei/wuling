@@ -59,8 +59,7 @@
         "name": "剩余油量"
       },
       "avgFuel": {
-        "name": "平均油耗",
-        "unit": "L/100km"
+        "name": "平均油耗"
       },
       "battery_temp": {
         "name": "电池温度"
@@ -141,7 +140,7 @@
         "name": "剩余充电时间"
       },
       "charging_current": {
-        "name": "当前充电电流"
+        "name": "充电电流"
       },
       "obs_window1_degree": {
         "name": "观察-车窗1开度"
@@ -159,10 +158,10 @@
         "name": "电流"
       },
       "obs_charge_power": {
-        "name": "观察-充电功率"
+        "name": "观察-充电功率(API)"
       },
       "obs_left_battery_power": {
-        "name": "观察-剩余电量"
+        "name": "观察-剩余电量(kWh)"
       },
       "obs_interior_temperature": {
         "name": "观察-车内温度"
@@ -197,8 +196,8 @@
       "obs_status_toast": {
         "name": "观察-状态提示"
       },
-      "obs_yesterday_trip": {
-        "name": "观察-昨日行程"
+      "yesterday_trip": {
+        "name": "昨日行程"
       },
       "obs_charging_alert": {
         "name": "观察-充电告警状态"
@@ -216,6 +215,9 @@
       },
       "window_status": {
         "name": "车窗状态"
+      },
+      "door_lock_status": {
+        "name": "门锁状态"
       },
       "leftTurnLight": {
         "name": "左转灯"
@@ -245,7 +247,7 @@
         "name": "充电枪状态"
       },
       "vec_charge_sts": {
-        "name": "否正在充电"
+        "name": "是否正在充电"
       },
       "ac_status": {
         "name": "空调状态"
@@ -254,7 +256,7 @@
         "name": "电机功率"
       },
       "engine_temp": {
-        "name": "电机温度"
+        "name": "发动机温度"
       },
       "abs": {
         "name": "ABS状态"
