@@ -140,7 +140,7 @@
         "name": "剩余充电时间"
       },
       "charging_current": {
-        "name": "充电电流"
+        "name": "充电机输出电流"
       },
       "obs_window1_degree": {
         "name": "观察-车窗1开度"
@@ -155,7 +155,7 @@
         "name": "观察-车窗4开度"
       },
       "current": {
-        "name": "电流"
+        "name": "动力电池电流"
       },
       "obs_charge_power": {
         "name": "观察-充电功率(API)"
@@ -178,8 +178,8 @@
       "obs_intelligent_switch": {
         "name": "观察-智能开关"
       },
-      "obs_vec_chrg_sts_ind_on": {
-        "name": "观察-充电指示"
+      "charge_indicator": {
+        "name": "充电指示"
       },
       "obs_recharge_status": {
         "name": "观察-充电状态"
@@ -288,8 +288,8 @@
       "obs_right_sliding_door": {
         "name": "观察-右滑门"
       },
-      "obs_wire_connect": {
-        "name": "观察-有线连接"
+      "charging_connector": {
+        "name": "充电枪连接"
       },
       "obs_sentinel_mode": {
         "name": "观察-哨兵模式"

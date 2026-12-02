@@ -499,9 +499,8 @@ class StateCoordinator(DataUpdateCoordinator):
                 'icon': 'mdi:car-door',
                 'entity_category': EntityCategory.DIAGNOSTIC,
             }),
-            BinarySensorConv('obs_wire_connect', prop='carStatus.wireConnect').with_option({
-                'icon': 'mdi:cable-data',
-                'entity_category': EntityCategory.DIAGNOSTIC,
+            BinarySensorConv('charging_connector', prop='carStatus.wireConnect').with_option({
+                'icon': 'mdi:ev-plug-type2',
             }),
             BinarySensorConv('obs_sentinel_mode', prop='carStatus.sentinelModeStatus').with_option({
                 'icon': 'mdi:shield-account',
@@ -571,9 +570,8 @@ class StateCoordinator(DataUpdateCoordinator):
                 'icon': 'mdi:power',
                 'entity_category': EntityCategory.DIAGNOSTIC,
             }),
-            NumberSensorConv('obs_vec_chrg_sts_ind_on', prop='carStatus.vecChrgStsIndOn').with_option({
-                'icon': 'mdi:ev-plug-type2',
-                'entity_category': EntityCategory.DIAGNOSTIC,
+            NumberSensorConv('charge_indicator', prop='carStatus.vecChrgStsIndOn').with_option({
+                'icon': 'mdi:ev-station',
             }),
             SensorConv('obs_recharge_status', prop='carStatus.rechargeStatus').with_option({
                 'icon': 'mdi:ev-station',
