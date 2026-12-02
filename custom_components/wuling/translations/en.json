@@ -199,6 +199,12 @@
       },
       "obs_status_toast": {
         "name": "观察-状态提示"
+      },
+      "obs_yesterday_trip": {
+        "name": "观察-昨日行程"
+      },
+      "obs_charging_alert": {
+        "name": "观察-充电告警状态"
       }
     },
     "binary_sensor": {
@@ -285,6 +291,9 @@
       },
       "obs_sentinel_mode": {
         "name": "观察-哨兵模式"
+      },
+      "obs_ban_recharge": {
+        "name": "观察-禁止充电"
       }
     },
     "lock": {

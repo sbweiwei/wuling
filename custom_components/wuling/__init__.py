@@ -591,6 +591,23 @@ class StateCoordinator(DataUpdateCoordinator):
                 'icon': 'mdi:message-alert',
                 'entity_category': EntityCategory.DIAGNOSTIC,
             }),
+
+            # ===== 抓包新增 API 的观察实体 =====
+            NumberSensorConv('obs_yesterday_trip', prop='yesterdayInfo.trip').with_option({
+                'icon': 'mdi:counter',
+                'state_class': SensorStateClass.MEASUREMENT,
+                'device_class': SensorDeviceClass.DISTANCE,
+                'entity_category': EntityCategory.DIAGNOSTIC,
+                'unit_of_measurement': UnitOfLength.KILOMETERS,
+            }),
+            BinarySensorConv('obs_ban_recharge', prop='carHealth.banRecharge').with_option({
+                'icon': 'mdi:battery-off',
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
+            SensorConv('obs_charging_alert', prop='chargingWarning.chargingStatus').with_option({
+                'icon': 'mdi:ev-station',
+                'entity_category': EntityCategory.DIAGNOSTIC,
+            }),
         ]
 
     @property
@@ -653,6 +670,13 @@ class StateCoordinator(DataUpdateCoordinator):
         self.data.update(data)
         self.extra = result
 
+        # 健康状态 + 充电告警随主轮询刷新（4 秒），互不依赖，并发拉取
+        await asyncio.gather(
+            self.async_update_health(),
+            self.async_update_charging_warning(),
+            return_exceptions=True,
+        )
+
         await self.async_update_slow_data()
 
         # 数据已更新：递增版本号让解码缓存失效，然后统一推送一次。
@@ -675,6 +699,7 @@ class StateCoordinator(DataUpdateCoordinator):
         await asyncio.gather(
             self.async_update_check(),
             self.async_update_tire(),
+            self.async_update_yesterday(),
             return_exceptions=True,
         )
 
@@ -714,6 +739,29 @@ class StateCoordinator(DataUpdateCoordinator):
         })
         data = result.pop('data', None) or {}
         self.data['tirePressure'] = data
+        return data
+
+    async def async_update_yesterday(self):
+        """昨日行程：走 600 秒慢数据通道。"""
+        result = await self.async_request('car/yesterday/mileage', json={})
+        data = result.pop('data', None) or {}
+        self.data['yesterdayInfo'] = data
+        return data
+
+    async def async_update_health(self):
+        """车辆健康状态：随主轮询刷新。"""
+        result = await self.async_request('car/info/health', json={})
+        data = result.pop('data', None) or {}
+        self.data['carHealth'] = data
+        return data
+
+    async def async_update_charging_warning(self):
+        """充电告警状态：随主轮询刷新，vin 走查询参数。"""
+        result = await self.async_request(
+            'car/warning/charging/query', params={'vin': self.vin},
+        )
+        data = result.pop('data', None) or {}
+        self.data['chargingWarning'] = data
         return data
 
     async def async_request(self, api: str, **kwargs):
