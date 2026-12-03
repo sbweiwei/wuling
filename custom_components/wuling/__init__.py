@@ -395,6 +395,9 @@ class StateCoordinator(DataUpdateCoordinator):
             ButtonConv('search_car', press='async_search_car').with_option({
                 'icon': 'mdi:car-search',
             }),
+            ButtonConv('tailgate', press='async_control_tailgate').with_option({
+                'icon': 'mdi:car-back',
+            }),
             Converter('location', Platform.DEVICE_TRACKER).with_option({
                 'icon': 'mdi:car',
             }),
@@ -710,6 +713,14 @@ class StateCoordinator(DataUpdateCoordinator):
     async def async_search_car(self):
         result = await self.async_request('car/control/searchCar', json={
             'vin': self.vin,
+        })
+        data = result.get('data') or {}
+        return data
+
+    async def async_control_tailgate(self):
+        result = await self.async_request('car/control/tailgate', json={
+            'vin': self.vin,
+            'status': '0',
         })
         data = result.get('data') or {}
         return data

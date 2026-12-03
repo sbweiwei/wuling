@@ -33,6 +33,9 @@
       },
       "search_car": {
         "name": "双闪鸣笛"
+      },
+      "tailgate": {
+        "name": "尾箱控制"
       }
     },
     "sensor": {
