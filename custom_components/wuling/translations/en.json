@@ -181,9 +181,6 @@
       "obs_intelligent_switch": {
         "name": "观察-智能开关"
       },
-      "charge_indicator": {
-        "name": "充电指示"
-      },
       "obs_recharge_status": {
         "name": "观察-充电状态"
       },
@@ -299,6 +296,9 @@
       },
       "obs_ban_recharge": {
         "name": "观察-禁止充电"
+      },
+      "charge_indicator": {
+        "name": "充电指示"
       }
     },
     "lock": {

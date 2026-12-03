@@ -573,7 +573,7 @@ class StateCoordinator(DataUpdateCoordinator):
                 'icon': 'mdi:power',
                 'entity_category': EntityCategory.DIAGNOSTIC,
             }),
-            NumberSensorConv('charge_indicator', prop='carStatus.vecChrgStsIndOn').with_option({
+            BinarySensorConv('charge_indicator', prop='carStatus.vecChrgStsIndOn').with_option({
                 'icon': 'mdi:ev-station',
             }),
             SensorConv('obs_recharge_status', prop='carStatus.rechargeStatus').with_option({
