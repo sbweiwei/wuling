@@ -38,6 +38,10 @@ class ClimateEntity(XEntity, BaseEntity):
     _attr_max_temp = 33
     _attr_min_temp = 17
     _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    # HA 2024.12+ 原生属性；与旧属性同时赋值以兼容旧版 HA
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_target_temperature = None
+    _attr_target_temperature = None  # HA < 2024.12 旧属性；覆盖废弃描述符避免告警
     _attr_target_temperature_step = 1
 
     @property
@@ -68,6 +72,7 @@ class ClimateEntity(XEntity, BaseEntity):
             num = kwargs[ATTR_TEMPERATURE]
             if ret := await self.async_ac_control(temperature=num):
                 self._attr_target_temperature = num
+                self._attr_native_target_temperature = num
                 # 主动写一次，前端不必等到下一次轮询才看到目标温度
                 self.async_write_ha_state()
         return ret
